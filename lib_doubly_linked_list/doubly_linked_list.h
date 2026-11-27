@@ -20,11 +20,167 @@ class DoublyLinkedList {
         ~Node() = default;
     };
 
+    template <typename Type>
+    class Iterator {
+        const DoublyLinkedList* _list;
+        Type* _cur;
+
+    public:
+        explicit Iterator
+        (const DoublyLinkedList* list = nullptr, Type* cur = nullptr) {
+            _list = list;
+            _cur = cur;
+        }
+        Iterator(const Iterator&) = default;
+
+        auto& operator*() const {
+            if (_cur == nullptr) {
+                throw std::out_of_range("Null iterator");
+            }
+
+            return _cur->_data;
+        }
+
+        auto* operator->() const {
+            if (_cur == nullptr) {
+                throw std::out_of_range("Dereferencing null iterator");
+            }
+
+            return &(_cur->_data);
+        }
+
+        Iterator& operator=(const Iterator& other) noexcept {
+            if (this == &other) {
+                return *this;
+            }
+
+            this->_list = other._list;
+            this->_cur = other._cur;
+
+            return *this;
+        }
+
+        Iterator& operator++() {
+            if (_cur == nullptr) {
+                throw std::out_of_range("Iterator out of range");
+            }
+
+            _cur = _cur->_next;
+
+            return *this;
+        }
+
+        Iterator operator++(int) {
+            Iterator temp = *this;
+
+            ++(*this);
+
+            return temp;
+        }
+
+        Iterator& operator--() {
+            if (_cur == nullptr) {
+                if (_list == nullptr || _list->_tail == nullptr) {
+                    throw std::out_of_range("Iterator out of range");
+                }
+
+                _cur = _list->_tail;
+
+                return *this;
+            }
+            
+            if (_cur->_prev == nullptr) {
+                throw std::out_of_range("Iterator out of range");
+            }
+
+            _cur = _cur->_prev;
+
+            return *this;
+        }
+
+        Iterator operator--(int) {
+            Iterator temp = *this;
+
+            --(*this);
+
+            return temp;
+        }
+
+        Iterator& operator+=(int val) {
+            if (val < 0) {
+                throw std::invalid_argument("+= argument can't be negative");
+            }
+
+            while (val > 0) {
+                ++(*this);
+                --val;
+            }
+
+            return *this;
+        }
+
+        Iterator& operator-=(int val) {
+            if (val < 0) {
+                throw std::invalid_argument("-= argument can't be negative");
+            }
+
+            while (val > 0) {
+                --(*this);
+                --val;
+            }
+
+            return *this;
+        }
+
+        Iterator operator+(int val) const {
+            Iterator temp = *this;
+
+            temp += val;
+
+            return temp;
+        }
+
+        Iterator operator-(int val) const {
+            Iterator temp = *this;
+
+            temp -= val;
+
+            return temp;
+        }
+
+        bool operator==(const Iterator& other) const noexcept {
+            return this->_list == other._list && this->_cur == other._cur;
+        }
+
+        bool operator!=(const Iterator& other) const noexcept {
+            return !(*this == other);
+        }
+    };
+
     Node* _head;
     Node* _tail;
     size_t _size;
 
- public:
+public:
+    typedef Iterator<Node> iterator;
+    typedef Iterator<const Node> const_iterator;
+
+    iterator begin() noexcept {
+        return iterator(this, _head);
+    }
+
+    iterator end() noexcept {
+        return iterator(this, nullptr);
+    }
+
+    const_iterator begin() const noexcept {
+        return const_iterator(this, _head);
+    }
+
+    const_iterator end() const noexcept {
+        return const_iterator(this, nullptr);
+    }
+
      DoublyLinkedList();
      DoublyLinkedList(const DoublyLinkedList& other);
      DoublyLinkedList(DoublyLinkedList&& other) noexcept;
