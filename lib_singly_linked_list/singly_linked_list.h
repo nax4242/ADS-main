@@ -22,7 +22,7 @@ class SinglyLinkedList {
     class Iterator {
         Type* _cur;
 
-     public:
+    public:
         explicit Iterator(Type* cur = nullptr) {
             _cur = cur;
         }
@@ -54,15 +54,17 @@ class SinglyLinkedList {
             return *this;
         }
 
-        Iterator& operator++() noexcept {
-            if (_cur != nullptr) {
-                _cur = _cur->_next;
+        Iterator& operator++() {
+            if (_cur == nullptr) {
+                throw std::out_of_range("Iterator out of range");
             }
+
+            _cur = _cur->_next;
 
             return *this;
         }
 
-        Iterator operator++(int) noexcept {
+        Iterator operator++(int) {
             Iterator temp = *this;
 
             ++(*this);
@@ -108,7 +110,7 @@ class SinglyLinkedList {
     Node* _tail;
     size_t _size;
 
- public:
+public:
     typedef Iterator<Node> iterator;
     typedef Iterator<const Node> const_iterator;
 
@@ -152,7 +154,7 @@ class SinglyLinkedList {
     inline size_t size() const noexcept;
     inline bool is_empty() const noexcept;
 
- private:
+private:
     void clear() noexcept;
 };
 
