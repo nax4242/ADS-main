@@ -3,13 +3,13 @@
 // Copyright 2026 Danila Puzanov
 
 //  elements is [1, size]
-class DSU { 
+class DSU {
     size_t* _parent;
     size_t _size;
     size_t* _rank;
 
  public:
-    DSU(size_t size = 1);
+    explicit DSU(size_t size = 1);
 
     ~DSU();
 

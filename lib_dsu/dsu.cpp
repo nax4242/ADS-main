@@ -2,7 +2,7 @@
 #include <stdexcept>
 #include "../lib_dsu/dsu.h"
 
-DSU::DSU(size_t size) : _size(size){
+DSU::DSU(size_t size) : _size(size) {
     _parent = new size_t[size];
     for (size_t i = 0; i < size; i++) {
         _parent[i] = i;
