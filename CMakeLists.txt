@@ -37,6 +37,8 @@ add_subdirectory(lib_matrix)             # подключаем матрицу
 
 add_subdirectory(app_matrix_calculator)  # подключаем матричный калькулятор
 
+add_subdirectory(lib_dsu)                # подключаем dsu
+
 option(BTEST "build test?" ON)           # указываем подключаем ли google-тесты (ON или YES) или нет (OFF или NO)
 
 if(BTEST)                                # если тесты подключены         
