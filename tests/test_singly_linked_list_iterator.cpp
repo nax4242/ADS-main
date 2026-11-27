@@ -97,4 +97,12 @@ TEST(IteratorTest, const_iterator_is_const) {
     EXPECT_TRUE(is_const(*clist.begin()));
 }
 
+TEST(IteratorTest, increment_end_throws) {
+    SinglyLinkedList<int> list;
+    list.push_back(10);
+
+    EXPECT_THROW(++list.end(), std::out_of_range);
+    EXPECT_THROW(list.end()++, std::out_of_range);
+}
+
 #endif
