@@ -25,7 +25,7 @@ class DoublyLinkedList {
         const DoublyLinkedList* _list;
         Type* _cur;
 
-    public:
+     public:
         explicit Iterator
         (const DoublyLinkedList* list = nullptr, Type* cur = nullptr) {
             _list = list;
@@ -88,7 +88,7 @@ class DoublyLinkedList {
 
                 return *this;
             }
-            
+
             if (_cur->_prev == nullptr) {
                 throw std::out_of_range("Iterator out of range");
             }
@@ -161,7 +161,7 @@ class DoublyLinkedList {
     Node* _tail;
     size_t _size;
 
-public:
+ public:
     typedef Iterator<Node> iterator;
     typedef Iterator<const Node> const_iterator;
 

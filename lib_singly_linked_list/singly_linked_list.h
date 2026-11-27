@@ -22,7 +22,7 @@ class SinglyLinkedList {
     class Iterator {
         Type* _cur;
 
-    public:
+     public:
         explicit Iterator(Type* cur = nullptr) {
             _cur = cur;
         }
@@ -110,7 +110,7 @@ class SinglyLinkedList {
     Node* _tail;
     size_t _size;
 
-public:
+ public:
     typedef Iterator<Node> iterator;
     typedef Iterator<const Node> const_iterator;
 
@@ -154,7 +154,7 @@ public:
     inline size_t size() const noexcept;
     inline bool is_empty() const noexcept;
 
-private:
+ private:
     void clear() noexcept;
 };
 

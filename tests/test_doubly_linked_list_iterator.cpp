@@ -132,8 +132,10 @@ TEST(DoublyIteratorLoopTest, minus_in_cycle) {
 }
 
 namespace {
-    bool is_const(int&) { return false; }
-    bool is_const(const int&) { return true; }
+
+bool is_const(int&) { return false; }
+bool is_const(const int&) { return true; }
+
 }  // namespace
 
 TEST(DoublyIteratorTest, const_iterator_is_const) {
