@@ -150,6 +150,8 @@ class List {
     inline size_t size() const noexcept;
     inline bool is_empty() const noexcept;
 
+    inline T& top() const;
+
  private:
     void clear() noexcept;
 };
@@ -470,6 +472,16 @@ inline size_t List<T>::size() const noexcept {
 template <typename T>
 inline bool List<T>::is_empty() const noexcept {
     return _size == 0;
+}
+
+
+template <typename T>
+inline T& List<T>::top() const {
+    if (is_empty()) {
+        throw std::underflow_error("Can't get top in empty list");
+    }
+
+    return this->_head->_data;
 }
 
 
