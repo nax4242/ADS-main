@@ -4,6 +4,7 @@
 #include <stdexcept>
 #include <string>
 #include <utility>
+#include <algorithm>
 #include "../lib_doubly_linked_list/doubly_linked_list.h"
 #include "../tests/parameters.h"
 
@@ -11,17 +12,15 @@
 
 namespace {
 
-    bool is_const(int&) { return false; }
-    bool is_const(const int&) { return true; }
+bool is_const(int&) { return false; }
+bool is_const(const int&) { return true; }
 
-    struct Point {
-        int x;
-        int y;
-    };
+struct Point {
+    int x;
+    int y;
+};
 
 }  // namespace
-
-// ---------- прямой проход ----------
 
 TEST(DoublyIteratorLoopTest, standart_for_cycle) {
     DoublyLinkedList<int> list;
@@ -162,8 +161,6 @@ TEST(DoublyIteratorLoopTest, range_based_for_for_empty) {
 
     EXPECT_EQ(count, 0);
 }
-
-// ---------- обратный проход (rbegin / rend) ----------
 
 TEST(DoublyIteratorReverseTest, reverse_for_cycle) {
     DoublyLinkedList<int> list;
@@ -312,8 +309,6 @@ TEST(DoublyIteratorReverseTest, forward_then_reverse_match) {
     }
     EXPECT_EQ(idx, -1);
 }
-
-// ---------- конструкторы и присваивание ----------
 
 TEST(DoublyIteratorConstructorTest, default_constructor) {
     DoublyLinkedList<int>::iterator a;
@@ -474,8 +469,6 @@ TEST(DoublyIteratorConstructorTest, self_assignment) {
     EXPECT_EQ(*it, 2);
 }
 
-// ---------- begin / end ----------
-
 TEST(DoublyIteratorTest, begin_equals_end_for_empty) {
     DoublyLinkedList<int> list;
 
@@ -534,8 +527,6 @@ TEST(DoublyIteratorTest, begin_of_different_lists_are_not_equal) {
     EXPECT_TRUE(a.begin() != b.begin());
 }
 
-// ---------- const ----------
-
 TEST(DoublyIteratorTest, const_iterator_is_const) {
     DoublyLinkedList<int> list;
     list.push_back(10);
@@ -579,8 +570,6 @@ TEST(DoublyIteratorTest, dereference_of_const_iterator_object) {
     *it = 5;
     EXPECT_EQ(*list.begin(), 5);
 }
-
-// ---------- ++ / -- ----------
 
 TEST(DoublyIteratorTest, prefix_increment_returns_new_value) {
     DoublyLinkedList<int> list;
@@ -676,8 +665,6 @@ TEST(DoublyIteratorTest, increment_and_decrement_cancel_out) {
 
     EXPECT_EQ(*it, 2);
 }
-
-// ---------- += / -= / + / - ----------
 
 TEST(DoublyIteratorTest, plus_equal) {
     DoublyLinkedList<int> list;
@@ -789,8 +776,6 @@ TEST(DoublyIteratorTest, rbegin_minus_size_equals_rend) {
     EXPECT_TRUE(list.rbegin() - list.size() == list.rend());
 }
 
-// ---------- == / != ----------
-
 TEST(DoublyIteratorTest, equal_iterators) {
     DoublyLinkedList<int> list;
 
@@ -828,8 +813,6 @@ TEST(DoublyIteratorTest, forward_and_backward_meet) {
     EXPECT_TRUE(a == b);
     EXPECT_EQ(*a, 2);
 }
-
-// ---------- operator-> ----------
 
 TEST(DoublyIteratorArrowTest, arrow_for_struct) {
     DoublyLinkedList<Point> list;
@@ -895,8 +878,6 @@ TEST(DoublyIteratorArrowTest, arrow_equals_star_address) {
     EXPECT_EQ(it.operator->(), &(*it));
 }
 
-// ---------- разные типы ----------
-
 TEST(DoublyIteratorTest, works_with_strings) {
     DoublyLinkedList<std::string> list;
 
@@ -922,8 +903,6 @@ TEST(DoublyIteratorTest, works_with_one_element) {
     ++it;
     EXPECT_TRUE(it == list.end());
 }
-
-// ---------- итераторы и изменение списка ----------
 
 TEST(DoublyIteratorTest, iterates_after_push_front_and_back) {
     DoublyLinkedList<int> list;
@@ -1024,8 +1003,6 @@ TEST(DoublyIteratorTest, iterates_over_moved_list) {
     EXPECT_EQ(sum, 3);
     EXPECT_TRUE(list.begin() == list.end());
 }
-
-// ---------- исключения ----------
 
 TEST(DoublyIteratorTest, increment_end_throws) {
     DoublyLinkedList<int> list;

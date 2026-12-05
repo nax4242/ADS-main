@@ -4,6 +4,7 @@
 #include <stdexcept>
 #include <string>
 #include <utility>
+#include <algorithm>
 #include "../lib_matrix/vector.h"
 #include "../tests/parameters.h"
 
@@ -11,13 +12,13 @@
 
 namespace {
 
-    bool is_const(int&) { return false; }
-    bool is_const(const int&) { return true; }
+bool is_const(int&) { return false; }
+bool is_const(const int&) { return true; }
 
-    struct Point {
-        int x;
-        int y;
-    };
+struct Point {
+    int x;
+    int y;
+};
 
 }  // namespace
 
@@ -555,7 +556,7 @@ TEST(VectorIteratorTest, equal_after_moves) {
 }
 
 TEST(VectorIteratorArrowTest, arrow_for_struct) {
-    Vector<Point> vec{ { 1, 2 },{ 3, 4 } };
+    Vector<Point> vec{ { 1, 2 }, { 3, 4 } };
 
     auto it = vec.begin();
 
@@ -569,7 +570,7 @@ TEST(VectorIteratorArrowTest, arrow_for_struct) {
 }
 
 TEST(VectorIteratorArrowTest, arrow_modifies_element) {
-    Vector<Point> vec{ { 1, 2 },{ 3, 4 } };
+    Vector<Point> vec{ { 1, 2 }, { 3, 4 } };
 
     auto it = vec.begin();
     it->x = 100;
@@ -598,7 +599,7 @@ TEST(VectorIteratorArrowTest, arrow_for_const_iterator) {
 }
 
 TEST(VectorIteratorArrowTest, arrow_equals_star_address) {
-    Vector<Point> vec{ { 1, 2 },{ 3, 4 } };
+    Vector<Point> vec{ { 1, 2 }, { 3, 4 } };
 
     auto it = vec.begin() + 1;
 
