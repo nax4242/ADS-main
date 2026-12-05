@@ -20,6 +20,10 @@ class DoublyLinkedList {
         ~Node() = default;
     };
 
+    Node* _head;
+    Node* _tail;
+    size_t _size;
+
     template <typename Type>
     class Iterator {
         const DoublyLinkedList* _list;
@@ -157,9 +161,9 @@ class DoublyLinkedList {
         }
     };
 
-    Node* _head;
-    Node* _tail;
-    size_t _size;
+    //Node* _head;
+    //Node* _tail;
+    //size_t _size;
 
  public:
     typedef Iterator<Node> iterator;

@@ -19,12 +19,11 @@ class Vector {
  public:
     template <typename Type>
     class Iterator {
-        Vector<T>* _vec;
         size_t _pos;
 
      public:
-        Iterator() : _vec(nullptr), _pos(0) {}
-        Iterator(Vector<T>* vec, size_t pos) : _vec(vec), _pos(pos) {}
+        Iterator() : _pos(0) {}
+        Iterator(Vector<T>* vec, size_t pos) : _pos(pos) {}
 
         Iterator& operator++() noexcept {
             _pos++;
@@ -64,11 +63,11 @@ class Vector {
             return tmp -= n;
         }
 
-        Type& operator*() { return (*_vec)[_pos]; }
-        const Type& operator*() const { return (*_vec)[_pos]; }
+        Type& operator*() { return _mem->_data[_pos]; }
+        const Type& operator*() const { return _mem->_data[_pos]; }
 
         bool operator==(const Iterator& other) const noexcept {
-            return _vec == other._vec && _pos == other._pos;
+            return _pos == other._pos;
         }
         bool operator!=(const Iterator& other) const noexcept {
             return !(*this == other);
