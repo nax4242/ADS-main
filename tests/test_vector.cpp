@@ -1401,12 +1401,4 @@ TEST(ClassVector, erase_on_empty_vector_throwsgvjh) {
     EXPECT_THROW(v.erase(0), std::exception);
 }
 
-TEST(ClassVector, iterator) {
-    Vector<std::string> v{ "a", "b", "c", "d" };
-    
-    for (auto it = v.begin(); it != v.end(); it++) {
-        std::cout << *it;
-    }
-}
-
 #endif

@@ -17,62 +17,85 @@ class Vector {
     size_t _back;
 
  public:
-    template <typename Type>
-    class Iterator {
-        size_t _pos;
+     template <typename Type>
+     class Iterator {
+         Vector<T>* _vec;
+         size_t _pos;
 
-     public:
-        Iterator() : _pos(0) {}
-        Iterator(Vector<T>* vec, size_t pos) : _pos(pos) {}
+      public:
+         Iterator() : _vec(nullptr), _pos(0) {}
+         Iterator(Vector<T>* vec, size_t pos) : _vec(vec), _pos(pos) {}
 
-        Iterator& operator++() noexcept {
-            _pos++;
-            return *this;
-        }
-        Iterator operator++(int) noexcept {
-            Iterator temp = *this;
-            _pos++;
-            return temp;
-        }
+         Iterator& operator++() {
+             if (_pos >= _vec->size()) {
+                 throw std::out_of_range("iterator out of range");
+             }
+             _pos++;
+             return *this;
+         }
+         Iterator operator++(int) {
+             Iterator temp = *this;
+             ++(*this);
+             return temp;
+         }
 
-        Iterator& operator--() noexcept {
-            _pos--;
-            return *this;
-        }
-        Iterator operator--(int) noexcept {
-            Iterator temp = *this;
-            _pos--;
-            return temp;
-        }
+         Iterator& operator--() {
+             if (_pos == 0) {
+                 throw std::out_of_range("iterator out of range");
+             }
+             _pos--;
+             return *this;
+         }
+         Iterator operator--(int) {
+             Iterator temp = *this;
+             --(*this);
+             return temp;
+         }
 
-        Iterator& operator+=(size_t n) noexcept {
-            _pos += n;
-            return *this;
-        }
-        Iterator& operator-=(size_t n) noexcept {
-            _pos -= n;
-            return *this;
-        }
+         Iterator& operator+=(size_t n) {
+             if (_pos + n > _vec->size()) {
+                 throw std::out_of_range("iterator out of range");
+             }
+             _pos += n;
+             return *this;
+         }
+         Iterator& operator-=(size_t n) {
+             if (n > _pos) {
+                 throw std::out_of_range("iterator out of range");
+             }
+             _pos -= n;
+             return *this;
+         }
 
-        Iterator operator+(size_t n) const noexcept {
-            Iterator tmp(*this);
-            return tmp += n;
-        }
-        Iterator operator-(size_t n) const noexcept {
-            Iterator tmp(*this);
-            return tmp -= n;
-        }
+         Iterator operator+(size_t n) const {
+             Iterator tmp(*this);
+             return tmp += n;
+         }
+         Iterator operator-(size_t n) const {
+             Iterator tmp(*this);
+             return tmp -= n;
+         }
 
-        Type& operator*() { return _mem->_data[_pos]; }
-        const Type& operator*() const { return _mem->_data[_pos]; }
+         Type& operator*() const {
+             if (_pos >= _vec->size()) {
+                 throw std::out_of_range("dereferencing end iterator");
+             }
+             return (*_vec)[_pos];
+         }
+         Type* operator->() const {
+             if (_pos >= _vec->size()) {
+                 throw std::out_of_range("dereferencing end iterator");
+             }
+             return &(*_vec)[_pos];
+         }
 
-        bool operator==(const Iterator& other) const noexcept {
-            return _pos == other._pos;
-        }
-        bool operator!=(const Iterator& other) const noexcept {
-            return !(*this == other);
-        }
-    };
+         bool operator==(const Iterator& other) const noexcept {
+             return _pos == other._pos;
+         }
+         bool operator!=(const Iterator& other) const noexcept {
+             return !(*this == other);
+         }
+     };
 
     typedef Iterator<T> iterator;
     typedef Iterator<const T> const_iterator;

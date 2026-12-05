@@ -6,6 +6,9 @@
 
 #define VECTOR_TESTS
 
+#define VECTOR_ITERATOR_TESTS
+
+
 #define MATH_VECTOR_TESTS
 
 #define MATRIX_TESTS

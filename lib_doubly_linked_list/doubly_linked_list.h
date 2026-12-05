@@ -26,15 +26,10 @@ class DoublyLinkedList {
 
     template <typename Type>
     class Iterator {
-        const DoublyLinkedList* _list;
         Type* _cur;
 
      public:
-        explicit Iterator
-        (const DoublyLinkedList* list = nullptr, Type* cur = nullptr) {
-            _list = list;
-            _cur = cur;
-        }
+        explicit Iterator(Type* cur = nullptr) : _cur(cur) {}
         Iterator(const Iterator&) = default;
 
         auto& operator*() const {
@@ -58,7 +53,6 @@ class DoublyLinkedList {
                 return *this;
             }
 
-            this->_list = other._list;
             this->_cur = other._cur;
 
             return *this;
@@ -84,16 +78,6 @@ class DoublyLinkedList {
 
         Iterator& operator--() {
             if (_cur == nullptr) {
-                if (_list == nullptr || _list->_tail == nullptr) {
-                    throw std::out_of_range("Iterator out of range");
-                }
-
-                _cur = _list->_tail;
-
-                return *this;
-            }
-
-            if (_cur->_prev == nullptr) {
                 throw std::out_of_range("Iterator out of range");
             }
 
@@ -153,7 +137,7 @@ class DoublyLinkedList {
         }
 
         bool operator==(const Iterator& other) const noexcept {
-            return this->_list == other._list && this->_cur == other._cur;
+            return this->_cur == other._cur;
         }
 
         bool operator!=(const Iterator& other) const noexcept {
@@ -161,28 +145,36 @@ class DoublyLinkedList {
         }
     };
 
-    //Node* _head;
-    //Node* _tail;
-    //size_t _size;
-
  public:
     typedef Iterator<Node> iterator;
     typedef Iterator<const Node> const_iterator;
 
     iterator begin() noexcept {
-        return iterator(this, _head);
+        return iterator(_head);
     }
-
     iterator end() noexcept {
-        return iterator(this, nullptr);
+        return iterator(nullptr);
     }
 
     const_iterator begin() const noexcept {
-        return const_iterator(this, _head);
+        return const_iterator(_head);
+    }
+    const_iterator end() const noexcept {
+        return const_iterator(nullptr);
     }
 
-    const_iterator end() const noexcept {
-        return const_iterator(this, nullptr);
+    iterator rbegin() noexcept {
+        return iterator(_tail);
+    }
+    iterator rend() noexcept {
+        return iterator(nullptr);
+    }
+
+    const_iterator rbegin() const noexcept {
+        return const_iterator(_tail);
+    }
+    const_iterator rend() const noexcept {
+        return const_iterator(nullptr);
     }
 
      DoublyLinkedList();
