@@ -9,7 +9,7 @@
 #ifdef SINGLY_LINKED_LIST_ITERATOR_TESTS
 
 TEST(IteratorLoopTest, standart_for_cycle) {
-    List<int> list;
+    SinglyLinkedList<int> list;
 
     list.push_back(1);
     list.push_back(2);
@@ -24,7 +24,7 @@ TEST(IteratorLoopTest, standart_for_cycle) {
 }
 
 TEST(IteratorLoopTest, range_based_for) {
-    List<int> list;
+    SinglyLinkedList<int> list;
 
     list.push_back(10);
     list.push_back(20);
@@ -40,7 +40,7 @@ TEST(IteratorLoopTest, range_based_for) {
 }
 
 TEST(IteratorLoopTest, multiply_in_cycle) {
-    List<int> list;
+    SinglyLinkedList<int> list;
 
     list.push_back(1);
     list.push_back(2);
@@ -58,12 +58,12 @@ TEST(IteratorLoopTest, multiply_in_cycle) {
 }
 
 TEST(IteratorLoopTest, standart_for_cycle_for_const) {
-    List<int> list;
+    SinglyLinkedList<int> list;
 
     list.push_back(5);
     list.push_back(15);
 
-    const List<int>& clist = list;
+    const SinglyLinkedList<int>& clist = list;
     int sum = 0;
 
     for (auto it = clist.begin(); it != clist.end(); it++) {
@@ -74,7 +74,7 @@ TEST(IteratorLoopTest, standart_for_cycle_for_const) {
 }
 
 TEST(IteratorLoopTest, standart_for_cycle_for_empty) {
-    List<int> empty_list;
+    SinglyLinkedList<int> empty_list;
 
     int count = 0;
     for (auto it = empty_list.begin(); it != empty_list.end(); it++) {
@@ -88,13 +88,21 @@ bool is_const(int&) { return false; }
 bool is_const(const int&) { return true; }
 
 TEST(IteratorTest, const_iterator_is_const) {
-    List<int> list;
+    SinglyLinkedList<int> list;
     list.push_back(10);
 
-    const List<int>& clist = list;
+    const SinglyLinkedList<int>& clist = list;
 
     EXPECT_FALSE(is_const(*list.begin()));
     EXPECT_TRUE(is_const(*clist.begin()));
+}
+
+TEST(IteratorTest, increment_end_throws) {
+    SinglyLinkedList<int> list;
+    list.push_back(10);
+
+    EXPECT_THROW(++list.end(), std::out_of_range);
+    EXPECT_THROW(list.end()++, std::out_of_range);
 }
 
 #endif

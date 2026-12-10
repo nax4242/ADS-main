@@ -37,11 +37,15 @@ add_subdirectory(lib_multi_stack)        # подключаем мульти с�
 
 add_subdirectory(lib_singly_linked_list) # подключаем односвязный список
 
+add_subdirectory(lib_doubly_linked_list) # подключаем двусвязный список
+
 add_subdirectory(lib_matrix)             # подключаем матрицу
 
 add_subdirectory(app_matrix_calculator)  # подключаем матричный калькулятор
 
 add_subdirectory(lib_dsu)                # подключаем dsu
+
+add_subdirectory(lib_expression)         # подключаем математические выражения
 
 option(BTEST "build test?" ON)           # указываем подключаем ли google-тесты (ON или YES) или нет (OFF или NO)
 

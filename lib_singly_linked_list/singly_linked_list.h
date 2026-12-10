@@ -4,7 +4,9 @@
 #include <stdexcept>
 
 template <typename T>
-class List {
+class SinglyLinkedList {
+    using List = SinglyLinkedList;
+
     struct Node {
         T _data;
         Node* _next;
@@ -52,15 +54,17 @@ class List {
             return *this;
         }
 
-        Iterator& operator++() noexcept {
-            if (_cur != nullptr) {
-                _cur = _cur->_next;
+        Iterator& operator++() {
+            if (_cur == nullptr) {
+                throw std::out_of_range("Iterator out of range");
             }
+
+            _cur = _cur->_next;
 
             return *this;
         }
 
-        Iterator operator++(int) noexcept {
+        Iterator operator++(int) {
             Iterator temp = *this;
 
             ++(*this);
@@ -126,11 +130,11 @@ class List {
         return const_iterator(nullptr);
     }
 
-    List();
-    List(const List& other);
-    List(List&& other) noexcept;
+    SinglyLinkedList();
+    SinglyLinkedList(const SinglyLinkedList& other);
+    SinglyLinkedList(SinglyLinkedList&& other) noexcept;
 
-    ~List();
+    ~SinglyLinkedList();
 
     List& operator=(const List& other);
     List& operator=(List&& other) noexcept;
@@ -158,20 +162,20 @@ class List {
 
 
 template <typename T>
-List<T>::Node::Node(const T& data, Node* next) {
+SinglyLinkedList<T>::Node::Node(const T& data, Node* next) {
     _data = data;
     _next = next;
 }
 
 template <typename T>
-List<T>::List() {
+SinglyLinkedList<T>::SinglyLinkedList() {
     _head = nullptr;
     _tail = nullptr;
     _size = 0;
 }
 
 template <typename T>
-List<T>::List(const List& other) {
+SinglyLinkedList<T>::SinglyLinkedList(const SinglyLinkedList& other) {
     if (!other._head) {
         _head = nullptr;
         _tail = nullptr;
@@ -195,7 +199,7 @@ List<T>::List(const List& other) {
 }
 
 template <typename T>
-List<T>::List(List&& other) noexcept {
+SinglyLinkedList<T>::SinglyLinkedList(SinglyLinkedList&& other) noexcept {
     _head = other._head;
     _tail = other._tail;
     _size = other._size;
@@ -207,13 +211,13 @@ List<T>::List(List&& other) noexcept {
 
 
 template <typename T>
-List<T>::~List() {
+SinglyLinkedList<T>::~SinglyLinkedList() {
     clear();
 }
 
 
 template <typename T>
-List<T>& List<T>::operator=(const List& other) {
+auto SinglyLinkedList<T>::operator=(const List& other) -> List& {
     if (this == &other) {
         return *this;
     }
@@ -245,7 +249,7 @@ List<T>& List<T>::operator=(const List& other) {
 }
 
 template <typename T>
-List<T>& List<T>::operator=(List&& other) noexcept {
+auto SinglyLinkedList<T>::operator=(List&& other) noexcept -> List& {
     if (this == &other) {
         return *this;
     }
@@ -264,7 +268,7 @@ List<T>& List<T>::operator=(List&& other) noexcept {
 }
 
 template <typename T>
-void List<T>::push_front(const T& element) {
+void SinglyLinkedList<T>::push_front(const T& element) {
     Node* new_node = new Node(element, _head);
 
     if (is_empty()) _tail = new_node;
@@ -275,7 +279,7 @@ void List<T>::push_front(const T& element) {
 }
 
 template <typename T>
-void List<T>::push_back(const T& element) {
+void SinglyLinkedList<T>::push_back(const T& element) {
     Node* new_node = new Node(element);
 
     if (is_empty()) {
@@ -292,7 +296,7 @@ void List<T>::push_back(const T& element) {
 }
 
 template <typename T>
-typename List<T>::Node* List<T>::insert(const T& element, size_t index) {
+auto SinglyLinkedList<T>::insert(const T& element, size_t index) -> Node* {
     if (index > _size) {
         throw std::out_of_range("Index is out of range");
     }
@@ -319,7 +323,7 @@ typename List<T>::Node* List<T>::insert(const T& element, size_t index) {
 }
 
 template <typename T>
-typename List<T>::Node* List<T>::insert(const T& element, Node* pos) {
+auto SinglyLinkedList<T>::insert(const T& element, Node* pos) -> Node* {
     if (pos == nullptr) {
         throw std::invalid_argument("Can't insert before nullptr");
     }
@@ -345,7 +349,7 @@ typename List<T>::Node* List<T>::insert(const T& element, Node* pos) {
 
 
 template <typename T>
-T List<T>::pop_front() {
+T SinglyLinkedList<T>::pop_front() {
     if (is_empty()) {
         throw std::underflow_error("Can't pop in empty list");
     }
@@ -363,7 +367,7 @@ T List<T>::pop_front() {
 }
 
 template <typename T>
-T List<T>::pop_back() {
+T SinglyLinkedList<T>::pop_back() {
     if (is_empty()) {
         throw std::underflow_error("Can't pop in empty list");
     }
@@ -393,7 +397,7 @@ T List<T>::pop_back() {
 }
 
 template <typename T>
-T List<T>::erase(size_t index) {
+T SinglyLinkedList<T>::erase(size_t index) {
     if (index >= _size) {
         throw std::out_of_range("Index is out of range");
     }
@@ -420,7 +424,7 @@ T List<T>::erase(size_t index) {
 }
 
 template <typename T>
-T List<T>::erase(Node* pos) {
+T SinglyLinkedList<T>::erase(Node* pos) {
     if (pos == nullptr) {
         throw std::invalid_argument("Can't erase nullptr");
     }
@@ -449,7 +453,7 @@ T List<T>::erase(Node* pos) {
 }
 
 template <typename T>
-typename List<T>::Node* List<T>::find(const T& element) const noexcept {
+auto SinglyLinkedList<T>::find(const T& element) const noexcept -> Node* {
     Node* currentElement = _head;
 
     while (currentElement != nullptr) {
@@ -465,12 +469,12 @@ typename List<T>::Node* List<T>::find(const T& element) const noexcept {
 
 
 template <typename T>
-inline size_t List<T>::size() const noexcept {
+inline size_t SinglyLinkedList<T>::size() const noexcept {
     return _size;
 }
 
 template <typename T>
-inline bool List<T>::is_empty() const noexcept {
+inline bool SinglyLinkedList<T>::is_empty() const noexcept {
     return _size == 0;
 }
 
@@ -486,7 +490,7 @@ inline T& List<T>::top() const {
 
 
 template <typename T>
-void List<T>::clear() noexcept {
+void SinglyLinkedList<T>::clear() noexcept {
     Node* currentElement = _head;
     Node* elementToDelete;
 
