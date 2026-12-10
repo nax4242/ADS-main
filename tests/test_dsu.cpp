@@ -11,21 +11,21 @@ TEST(ClassDsu, copy_constructor_copies_sets) {
     DSU source(4);
     source.union_of_sets(1, 2);
 
-    DSU copy(source);
+    DSU duplicate(source);
 
-    EXPECT_EQ(source.find(2), copy.find(2));
-    EXPECT_EQ(3, copy.find(3));
+    EXPECT_EQ(source.find(2), duplicate.find(2));
+    EXPECT_EQ(3, duplicate.find(3));
 }
 
 TEST(ClassDsu, copy_constructor_makes_deep_copy) {
     DSU source(4);
-    DSU copy(source);
+    DSU duplicate(source);
 
-    copy.union_of_sets(1, 2);
+    duplicate.union_of_sets(1, 2);
     source.union_of_sets(3, 4);
 
     EXPECT_NE(source.find(1), source.find(2));
-    EXPECT_NE(copy.find(3), copy.find(4));
+    EXPECT_NE(duplicate.find(3), duplicate.find(4));
 }
 
 TEST(ClassDsu, copy_assignment_works_with_different_sizes) {
