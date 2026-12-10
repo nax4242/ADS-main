@@ -10,6 +10,11 @@ class DSU {
 
  public:
     explicit DSU(size_t size = 1);
+    DSU(const DSU& other);
+    DSU(DSU&& other) noexcept;
+
+    DSU& operator=(const DSU&);
+    DSU& operator=(DSU&&) noexcept;
 
     ~DSU();
 

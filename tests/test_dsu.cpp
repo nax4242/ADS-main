@@ -7,6 +7,81 @@
 
 #ifdef DSU_TESTS
 
+TEST(ClassDsu, copy_constructor_copies_sets) {
+    DSU source(4);
+    source.union_of_sets(1, 2);
+
+    DSU copy(source);
+
+    EXPECT_EQ(source.find(2), copy.find(2));
+    EXPECT_EQ(3, copy.find(3));
+}
+
+TEST(ClassDsu, copy_constructor_makes_deep_copy) {
+    DSU source(4);
+    DSU copy(source);
+
+    copy.union_of_sets(1, 2);
+    source.union_of_sets(3, 4);
+
+    EXPECT_NE(source.find(1), source.find(2));
+    EXPECT_NE(copy.find(3), copy.find(4));
+}
+
+TEST(ClassDsu, copy_assignment_works_with_different_sizes) {
+    DSU source(5);
+    source.union_of_sets(4, 5);
+    DSU target(2);
+
+    target = source;
+
+    EXPECT_EQ(target.find(4), target.find(5));
+    target.union_of_sets(1, 2);
+    EXPECT_NE(source.find(1), source.find(2));
+}
+
+TEST(ClassDsu, copy_self_assignment_keeps_sets) {
+    DSU dsu(3);
+    dsu.union_of_sets(1, 2);
+    DSU& ref = dsu;
+
+    dsu = ref;
+
+    EXPECT_EQ(dsu.find(1), dsu.find(2));
+    EXPECT_EQ(3, dsu.find(3));
+}
+
+TEST(ClassDsu, move_constructor_transfers_sets) {
+    DSU source(4);
+    source.union_of_sets(1, 2);
+
+    DSU moved(std::move(source));
+
+    EXPECT_EQ(moved.find(1), moved.find(2));
+    EXPECT_THROW(source.find(1), std::out_of_range);
+}
+
+TEST(ClassDsu, move_assignment_transfers_sets) {
+    DSU source(5);
+    source.union_of_sets(4, 5);
+    DSU target(2);
+
+    target = std::move(source);
+
+    EXPECT_EQ(target.find(4), target.find(5));
+    EXPECT_THROW(source.find(1), std::out_of_range);
+}
+
+TEST(ClassDsu, move_self_assignment_keeps_sets) {
+    DSU dsu(3);
+    dsu.union_of_sets(1, 2);
+    DSU& ref = dsu;
+
+    dsu = std::move(ref);
+
+    EXPECT_EQ(dsu.find(1), dsu.find(2));
+}
+
 TEST(ClassDsu, can_create_dsu) {
     ASSERT_NO_THROW(DSU dsu(5));
 }
