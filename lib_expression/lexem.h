@@ -93,15 +93,17 @@ class FunctionLexem : public Lexem {
     const size_t _priority = 3;
 
  public:
+    using MathFunc = double (*)(double);
+
     FunctionLexem(const FunctionLexem&) = delete;
     FunctionLexem& operator=(const FunctionLexem&) = delete;
 
     explicit FunctionLexem(std::string name);
 
-    inline double(*get_func() const noexcept)(double);
+    inline inline MathFunc get_func() const noexcept;
 };
 
-inline double(*FunctionLexem::get_func() const noexcept)(double) {
+inline FunctionLexem::MathFunc FunctionLexem::get_func() const noexcept {
     return _func;
 }
 
