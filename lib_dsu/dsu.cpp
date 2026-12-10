@@ -21,7 +21,7 @@ DSU::DSU(const DSU& other) : _size(other._size) {
     }
 }
 
-DSU::DSU(DSU&& other) noexcept : 
+DSU::DSU(DSU&& other) noexcept :
     _parent(other._parent), _size(other._size), _rank(other._rank) {
     other._parent = nullptr;
     other._rank = nullptr;
