@@ -7,7 +7,7 @@
 
 
 enum TypeLexem { Constant, Variable, OpenBrecket, ClosedBrecket, Function,
-                 Operator, UnOperator };
+                 Operator, UnOperator, BOS, EOS };
 
 
 class Lexem {

@@ -2,7 +2,7 @@
 #include <utility>
 #include "../lib_expression/lexem.h"
 
-Lexem::Lexem(std::string str, TypeLexem type) : 
+Lexem::Lexem(std::string str, TypeLexem type) :
     _str(std::move(str)), _type(type) {}
 
 
