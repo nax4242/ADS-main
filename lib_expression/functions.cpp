@@ -56,4 +56,4 @@ size_t factorial(size_t n) {
     return result;
 }
 
-}
+}  // namespace MyFunctions

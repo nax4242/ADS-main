@@ -20,4 +20,4 @@ double ctg(double x);
 
 size_t factorial(size_t n);
 
-} 
+}  // namespace MyFunctions

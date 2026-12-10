@@ -1,4 +1,5 @@
 // Copyright 2026 Danila Puzanov
+#include <string>
 #include <utility>
 #include "../lib_expression/lexem.h"
 
