@@ -3,57 +3,76 @@
 
 namespace MyFunctions {
 
-double sin(double x) {
-    double result = 0.0;
+    double reduce_angle(double x) {
+        x = std::fmod(x, 2 * PI);
 
-    for (size_t n = 0; n < ACCURACY; n++) {
-        double term = pow(-1, n) * (pow(x, 2 * n + 1) / factorial(2 * n + 1));
-        result += term;
+        if (x > PI) {
+            x -= 2 * PI;
+        } else if (x < -PI) {
+            x += 2 * PI;
+        }
+
+        return x;
     }
 
-    return result;
-}
+    double sin(double x) {
+        x = reduce_angle(x);
+        double result = 0.0;
 
-double cos(double x) {
-    double result = 0.0;
+        for (size_t n = 0; n < ACCURACY; n++) {
+            double term = pow(-1, n) * (pow(x, 2 * n + 1) / factorial(2 * n + 1));
+            result += term;
+        }
 
-    for (size_t n = 0; n < ACCURACY; n++) {
-        double term = pow(-1, n) * (pow(x, 2 * n) / factorial(2 * n));
-        result += term;
+        return result;
     }
 
-    return result;
-}
+    double cos(double x) {
+        x = reduce_angle(x);
+        double result = 0.0;
 
-double tg(double x) {
-    double cos_value = cos(x);
+        for (size_t n = 0; n < ACCURACY; n++) {
+            double term = pow(-1, n) * (pow(x, 2 * n) / factorial(2 * n));
+            result += term;
+        }
 
-    if (cos_value == 0) {
-        throw std::domain_error("Tangent is undefined for this input.");
+        return result;
     }
 
-    return sin(x) / cos_value;
-}
+    double tg(double x) {
+        double cos_value = cos(x);
 
-double ctg(double x) {
-    double sin_value = sin(x);
+        if (std::fabs(cos_value) < EPS) {
+            throw std::domain_error("Tangent is undefined for this input.");
+        }
 
-    if (sin_value == 0) {
-        throw std::domain_error("Cotangent is undefined for this input.");
+        return sin(x) / cos_value;
     }
 
-    return cos(x) / sin_value;
-}
+    double ctg(double x) {
+        double sin_value = sin(x);
 
+        if (std::fabs(sin_value) < EPS) {
+            throw std::domain_error("Cotangent is undefined for this input.");
+        }
 
-size_t factorial(size_t n) {
-    double result = 1.0;
-
-    for (int i = 2; i <= n; ++i) {
-        result *= i;
+        return cos(x) / sin_value;
     }
 
-    return result;
-}
+
+    double abs(double x) {
+        return x < 0 ? -x : x;
+    }
+
+
+    size_t factorial(size_t n) {
+        double result = 1.0;
+
+        for (int i = 2; i <= n; ++i) {
+            result *= i;
+        }
+
+        return result;
+    }
 
 }  // namespace MyFunctions
