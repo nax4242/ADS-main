@@ -18,12 +18,12 @@ class Expression {
 
     Expression(const Expression&) = default;
 
-public:
+ public:
     explicit Expression(const std::string& str_expr);
 
     double calculate(const VectorVariables& vars) const;
 
-private:
+ private:
     ListLexem parse(const std::string& str_expr) const;
     ListLexem to_polish_notation(const ListLexem& lexems);
 

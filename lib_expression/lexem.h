@@ -16,7 +16,7 @@ class Lexem {
     std::string _str;
     TypeLexem _type;
 
-public:
+ public:
     Lexem(const Lexem&) = delete;
     Lexem& operator=(const Lexem&) = delete;
 
@@ -25,7 +25,7 @@ public:
     inline TypeLexem get_type() const noexcept;
     inline std::string get_str() const noexcept;
 
-protected:
+ protected:
     explicit Lexem(std::string str, TypeLexem type);
 };
 
@@ -41,7 +41,7 @@ inline std::string Lexem::get_str() const noexcept {
 class ConstantLexem : public Lexem {
     double _value;
 
-public:
+ public:
     ConstantLexem(const ConstantLexem&) = delete;
     ConstantLexem& operator=(const ConstantLexem&) = delete;
 
@@ -58,7 +58,7 @@ inline double ConstantLexem::get_value() const noexcept {
 class VariableLexem : public Lexem {
     std::string _name;
 
-public:
+ public:
     VariableLexem(const VariableLexem&) = delete;
     VariableLexem& operator=(const VariableLexem&) = delete;
 
@@ -73,7 +73,7 @@ inline std::string VariableLexem::get_name() const noexcept {
 
 
 class OpenBrecketLexem : public Lexem {
-public:
+ public:
     OpenBrecketLexem(const OpenBrecketLexem&) = delete;
     OpenBrecketLexem& operator=(const OpenBrecketLexem&) = delete;
 
@@ -82,7 +82,7 @@ public:
 
 
 class ClosedBrecketLexem : public Lexem {
-public:
+ public:
     ClosedBrecketLexem(const ClosedBrecketLexem&) = delete;
     ClosedBrecketLexem& operator=(const ClosedBrecketLexem&) = delete;
 
@@ -94,7 +94,7 @@ class FunctionLexem : public Lexem {
     double (*_func)(double);
     const size_t _priority = 3;
 
-public:
+ public:
     using MathFunc = double (*)(double);
 
     FunctionLexem(const FunctionLexem&) = delete;
@@ -114,7 +114,7 @@ class OperatorLexem : public Lexem {
     char _op;
     int _priority;
 
-public:
+ public:
     OperatorLexem(const OperatorLexem&) = delete;
     OperatorLexem& operator=(const OperatorLexem&) = delete;
 
@@ -136,7 +136,7 @@ inline int OperatorLexem::get_priority() const noexcept {
 class UnOperatorLexem : public Lexem {
     const int _priority = 3;
 
-public:
+ public:
     UnOperatorLexem(const UnOperatorLexem&) = delete;
     UnOperatorLexem& operator=(const UnOperatorLexem&) = delete;
 
