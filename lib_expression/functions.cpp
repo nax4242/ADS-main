@@ -20,7 +20,7 @@ double sin(double x) {
     double result = 0.0;
 
     for (size_t n = 0; n < ACCURACY; n++) {
-        double term = 
+        double term =
             pow(-1, n) * (pow(x, 2 * n + 1) / factorial(2 * n + 1));
         result += term;
     }
