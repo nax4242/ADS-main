@@ -27,11 +27,13 @@ class Expression {
     ListLexem parse(const std::string& str_expr) const;
     ListLexem to_polish_notation(const ListLexem& lexems);
 
+    int get_priority(const std::shared_ptr<Lexem>& lex) const;
+
     bool is_digit(char c) const;
     bool is_letter(char c) const;
     bool ends_operand(TypeLexem type) const;
-    void throw_error(const std::string& expr, size_t pos,
-        const std::string& msg) const;
+    void throw_error
+    (const std::string& expr, size_t pos, const std::string& msg) const;
     void check_order(const std::string& expr, size_t pos,
         TypeLexem prev, TypeLexem next) const;
 };

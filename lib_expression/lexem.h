@@ -92,7 +92,6 @@ class ClosedBrecketLexem : public Lexem {
 
 class FunctionLexem : public Lexem {
     double (*_func)(double);
-    const size_t _priority = 3;
 
  public:
     using MathFunc = double (*)(double);

@@ -1,8 +1,10 @@
 // Copyright 2026 Danila Puzanov
+#include <cmath>
 #include <memory>
 #include <stdexcept>
 #include <string>
 #include "../lib_expression/expression.h"
+#include "../lib_stack_on_list/stack_on_list.h"
 
 bool Expression::is_digit(char c) const {
     return c >= '0' && c <= '9';
@@ -40,6 +42,16 @@ void Expression::check_order(const std::string& expr, size_t pos,
 }
 
 
+int Expression::get_priority(const std::shared_ptr<Lexem>& lex) const {
+    if (lex->get_type() == Operator) {
+        return std::static_pointer_cast<OperatorLexem>(lex)->get_priority();
+    }
+    if (lex->get_type() == UnOperator) {
+        return std::static_pointer_cast<UnOperatorLexem>(lex)->get_priority();
+    }
+    return 0;
+}
+
 Expression::Expression(const std::string& str_expr) : _str_expr(str_expr),
 _lexems(parse(str_expr)), _polish_notation(to_polish_notation(_lexems)) {
 }
@@ -54,12 +66,6 @@ auto Expression::parse(const std::string& str_expr) const -> ListLexem {
 
     while (i < n) {
         char c = str_expr[i];
-
-        if (c == ' ' || c == '\t') {
-            i++;
-            continue;
-        }
-
         size_t start = i;
         std::shared_ptr<Lexem> lex;
 
@@ -141,6 +147,148 @@ auto Expression::parse(const std::string& str_expr) const -> ListLexem {
     }
     if (brackets > 0) {
         throw_error(str_expr, n + 1, "missing ')'");
+    }
+
+    return result;
+}
+
+
+auto Expression::to_polish_notation(const ListLexem& lexems) -> ListLexem {
+    ListLexem result;
+    TStackOnList<std::shared_ptr<Lexem>> stack(lexems.size());
+
+    for (const auto& lex : lexems) {
+        switch (lex->get_type()) {
+        case Constant:
+        case Variable:
+            result.push_back(lex);
+            break;
+        case OpenBrecket:
+        case Function:
+        case UnOperator:
+            stack.push(lex);
+            break;
+        case ClosedBrecket: {
+            while (stack.top()->get_type() != OpenBrecket &&
+                stack.top()->get_type() != Function) {
+                result.push_back(stack.pop());
+            }
+            std::shared_ptr<Lexem> open = stack.pop();
+            if (open->get_type() == Function) {
+                result.push_back(open);
+            }
+            break;
+        }
+        case Operator: {
+            int priority = get_priority(lex);
+            bool left_assoc =
+                std::static_pointer_cast<OperatorLexem>(lex)->get_op() !=
+                '^';
+
+            while (!stack.is_empty()) {
+                int top_priority = get_priority(stack.top());
+                if (top_priority > priority ||
+                    (top_priority == priority && left_assoc)) {
+                    result.push_back(stack.pop());
+                } else {
+                    break;
+                }
+            }
+            stack.push(lex);
+            break;
+        }
+        default:
+            break;
+        }
+    }
+
+    while (!stack.is_empty()) {
+        result.push_back(stack.pop());
+    }
+
+    return result;
+}
+
+
+double Expression::calculate(const VectorVariables& vars) const {
+    TStackOnList<double> stack(_polish_notation.size());
+
+    for (const auto& lex : _polish_notation) {
+        switch (lex->get_type()) {
+        case Constant:
+            stack.push(std::static_pointer_cast<ConstantLexem>(lex)
+                ->get_value());
+            break;
+        case Variable: {
+            std::string name =
+                std::static_pointer_cast<VariableLexem>(lex)->get_name();
+            bool found = false;
+
+            for (const auto& var : vars) {
+                if (var.first == name) {
+                    stack.push(var.second);
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                throw std::invalid_argument(
+                    "Variable '" + name + "' has no value");
+            }
+            break;
+        }
+        case Function: {
+            double arg = stack.pop();
+            stack.push(
+                std::static_pointer_cast<FunctionLexem>(lex)->get_func()(arg));
+            break;
+        }
+        case UnOperator:
+            stack.push(-stack.pop());
+            break;
+        case Operator: {
+            double right = stack.pop();
+            double left = stack.pop();
+            char op =
+                std::static_pointer_cast<OperatorLexem>(lex)->get_op();
+
+            switch (op) {
+            case '+':
+                stack.push(left + right);
+                break;
+            case '-':
+                stack.push(left - right);
+                break;
+            case '*':
+                stack.push(left * right);
+                break;
+            case '/':
+                if (right == 0) {
+                    throw std::domain_error("Division by zero");
+                }
+                stack.push(left / right);
+                break;
+            case '^': {
+                double result = std::pow(left, right);
+                if (std::isnan(result) || std::isinf(result)) {
+                    throw std::domain_error("Invalid power operation");
+                }
+                stack.push(result);
+                break;
+            }
+            default:
+                break;
+            }
+            break;
+        }
+        default:
+            break;
+        }
+    }
+
+    double result = stack.pop();
+    if (!std::isfinite(result)) {
+        throw std::domain_error("Result is not a finite number");
     }
 
     return result;

@@ -24,6 +24,6 @@ double ctg(double x);
 double abs(double x);
 
 
-size_t factorial(size_t n);
+double  factorial(size_t n);
 
 }  // namespace MyFunctions

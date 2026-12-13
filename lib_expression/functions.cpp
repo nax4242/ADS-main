@@ -66,10 +66,10 @@ double abs(double x) {
 }
 
 
-size_t factorial(size_t n) {
+double factorial(size_t n) {
     double result = 1.0;
 
-    for (int i = 2; i <= n; ++i) {
+    for (size_t i = 2; i <= n; i++) {
         result *= i;
     }
 
