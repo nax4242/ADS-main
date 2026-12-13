@@ -240,7 +240,8 @@ double Expression::calculate(const VectorVariables& vars) const {
         case Function: {
             double arg = stack.pop();
             stack.push(
-                std::static_pointer_cast<FunctionLexem>(lex)->get_func()(arg));
+                std::static_pointer_cast<FunctionLexem>(lex)->get_func()(
+                    arg));
             break;
         }
         case UnOperator:
@@ -292,4 +293,36 @@ double Expression::calculate(const VectorVariables& vars) const {
     }
 
     return result;
+}
+
+
+const std::string& Expression::get_str() const noexcept {
+    return _str_expr;
+}
+
+
+Vector<std::string> Expression::get_variable_names() const {
+    Vector<std::string> names;
+
+    for (const auto& lex : _lexems) {
+        if (lex->get_type() != Variable) {
+            continue;
+        }
+
+        std::string name =
+            std::static_pointer_cast<VariableLexem>(lex)->get_name();
+        bool exists = false;
+
+        for (const auto& added : names) {
+            if (added == name) {
+                exists = true;
+                break;
+            }
+        }
+        if (!exists) {
+            names.push_back(name);
+        }
+    }
+
+    return names;
 }

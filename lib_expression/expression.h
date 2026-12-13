@@ -18,12 +18,15 @@ class Expression {
 
     Expression(const Expression&) = default;
 
- public:
+public:
     explicit Expression(const std::string& str_expr);
 
     double calculate(const VectorVariables& vars) const;
 
- private:
+    const std::string& get_str() const noexcept;
+    Vector<std::string> get_variable_names() const;
+
+private:
     ListLexem parse(const std::string& str_expr) const;
     ListLexem to_polish_notation(const ListLexem& lexems);
 
@@ -32,8 +35,8 @@ class Expression {
     bool is_digit(char c) const;
     bool is_letter(char c) const;
     bool ends_operand(TypeLexem type) const;
-    void throw_error
-    (const std::string& expr, size_t pos, const std::string& msg) const;
+    void throw_error(const std::string& expr, size_t pos,
+        const std::string& msg) const;
     void check_order(const std::string& expr, size_t pos,
         TypeLexem prev, TypeLexem next) const;
 };
