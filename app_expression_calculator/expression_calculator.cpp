@@ -3,6 +3,7 @@
 #include <iostream>
 #include <memory>
 #include <string>
+#include <utility>
 #include "../lib_expression/expression.h"
 
 using VectorVariables = Vector<std::pair<std::string, double>>;

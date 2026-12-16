@@ -91,7 +91,7 @@ TEST(ExpressionTest, CalculateAssociativity) {
 
 TEST(ExpressionTest, CalculateUnaryMinus) {
     VectorVariables none;
-    VectorVariables vars = { { "x", 3.0 },{ "y", 1.0 } };
+    VectorVariables vars = { { "x", 3.0 }, { "y", 1.0 } };
 
     EXPECT_DOUBLE_EQ(Expression("-5").calculate(none), -5.0);
     EXPECT_DOUBLE_EQ(Expression("-x").calculate(vars), -3.0);
@@ -103,29 +103,29 @@ TEST(ExpressionTest, CalculateUnaryMinus) {
 }
 
 TEST(ExpressionTest, CalculateVariables) {
-    VectorVariables vars = { { "x", 1.0 },{ "y", 3.0 } };
+    VectorVariables vars = { { "x", 1.0 }, { "y", 3.0 } };
 
     EXPECT_DOUBLE_EQ(Expression("x+y*2").calculate(vars), 7.0);
 }
 
 TEST(ExpressionTest, CalculateSameExpressionDifferentValues) {
     Expression expr("x*2");
-    VectorVariables first = { { "x", 1.0 },{ "y", 0.0 } };
-    VectorVariables second = { { "x", 5.0 },{ "y", 0.0 } };
+    VectorVariables first = { { "x", 1.0 }, { "y", 0.0 } };
+    VectorVariables second = { { "x", 5.0 }, { "y", 0.0 } };
 
     EXPECT_DOUBLE_EQ(expr.calculate(first), 2.0);
     EXPECT_DOUBLE_EQ(expr.calculate(second), 10.0);
 }
 
 TEST(ExpressionTest, CalculateUnknownVariable) {
-    VectorVariables vars = { { "x", 1.0 },{ "y", 3.0 } };
+    VectorVariables vars = { { "x", 1.0 }, { "y", 3.0 } };
 
     EXPECT_THROW(Expression("x+z").calculate(vars), std::invalid_argument);
 }
 
 TEST(ExpressionTest, CalculateFunctions) {
     VectorVariables none;
-    VectorVariables vars = { { "x", 1.3 },{ "y", 0.0 } };
+    VectorVariables vars = { { "x", 1.3 }, { "y", 0.0 } };
 
     EXPECT_NEAR(Expression("sin(0)").calculate(none), 0.0, 1e-9);
     EXPECT_NEAR(Expression("cos(0)").calculate(none), 1.0, 1e-9);
@@ -138,7 +138,7 @@ TEST(ExpressionTest, CalculateFunctions) {
 }
 
 TEST(ExpressionTest, CalculateExampleFromTask) {
-    VectorVariables vars = { { "x", 2.0 },{ "y", 3.0 } };
+    VectorVariables vars = { { "x", 2.0 }, { "y", 3.0 } };
 
     EXPECT_NEAR(Expression("x*sin(y+7)+y*(-abs(x-17)+23)").calculate(vars),
         2 * std::sin(10) + 24, 1e-9);
@@ -146,7 +146,7 @@ TEST(ExpressionTest, CalculateExampleFromTask) {
 
 TEST(ExpressionTest, CalculateErrors) {
     VectorVariables none;
-    VectorVariables vars = { { "x", std::acos(-1.0) / 2 },{ "y", 0.0 } };
+    VectorVariables vars = { { "x", std::acos(-1.0) / 2 }, { "y", 0.0 } };
 
     EXPECT_THROW(Expression("1/0").calculate(none), std::domain_error);
     EXPECT_THROW(Expression("tg(x)").calculate(vars), std::domain_error);
@@ -282,7 +282,7 @@ TEST(ExpressionTest, ErrorMessages) {
 
 TEST(ExpressionTest, CalculateSimpleValues) {
     VectorVariables none;
-    VectorVariables vars = { { "x", 4.0 },{ "y", 2.0 } };
+    VectorVariables vars = { { "x", 4.0 }, { "y", 2.0 } };
 
     EXPECT_DOUBLE_EQ(Expression("7").calculate(none), 7.0);
     EXPECT_DOUBLE_EQ(Expression("x").calculate(vars), 4.0);
@@ -319,7 +319,7 @@ TEST(ExpressionTest, CalculateDecimals) {
 }
 
 TEST(ExpressionTest, CalculateUnaryMinusMore) {
-    VectorVariables vars = { { "x", 3.0 },{ "y", 1.0 } };
+    VectorVariables vars = { { "x", 3.0 }, { "y", 1.0 } };
     VectorVariables none;
 
     EXPECT_DOUBLE_EQ(Expression("-x^2").calculate(vars), -9.0);
@@ -341,11 +341,11 @@ TEST(ExpressionTest, CalculatePowerOfNegative) {
 }
 
 TEST(ExpressionTest, CalculateVariablesMore) {
-    VectorVariables upper = { { "A", 1.0 },{ "B", 2.0 } };
+    VectorVariables upper = { { "A", 1.0 }, { "B", 2.0 } };
     VectorVariables four = { { "x", 4.0 } };
-    VectorVariables reversed = { { "y", 3.0 },{ "x", 1.0 } };
-    VectorVariables negative = { { "x", -2.0 },{ "y", 3.0 } };
-    VectorVariables many = { { "x", 1.0 },{ "y", 2.0 },{ "z", 3.0 } };
+    VectorVariables reversed = { { "y", 3.0 }, { "x", 1.0 } };
+    VectorVariables negative = { { "x", -2.0 }, { "y", 3.0 } };
+    VectorVariables many = { { "x", 1.0 }, { "y", 2.0 }, { "z", 3.0 } };
 
     EXPECT_DOUBLE_EQ(Expression("A+B").calculate(upper), 3.0);
     EXPECT_DOUBLE_EQ(Expression("x*x").calculate(four), 16.0);
@@ -372,7 +372,7 @@ TEST(ExpressionTest, CalculateFunctionsMore) {
     VectorVariables one = { { "x", 1.0 } };
     VectorVariables minus_one = { { "x", -1.0 } };
     VectorVariables minus_seven = { { "x", -7.5 } };
-    VectorVariables two = { { "x", 1.0 },{ "y", 2.0 } };
+    VectorVariables two = { { "x", 1.0 }, { "y", 2.0 } };
     VectorVariables half = { { "x", 0.5 } };
     VectorVariables seven = { { "x", 0.7 } };
     VectorVariables twenty = { { "x", 20.0 } };
