@@ -182,8 +182,7 @@ auto Expression::to_polish_notation(const ListLexem& lexems) -> ListLexem {
         case Operator: {
             int priority = get_priority(lex);
             bool left_assoc =
-                std::static_pointer_cast<OperatorLexem>(lex)->get_op() !=
-                '^';
+                std::static_pointer_cast<OperatorLexem>(lex)->get_op() != '^';
 
             while (!stack.is_empty()) {
                 int top_priority = get_priority(stack.top());
