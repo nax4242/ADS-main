@@ -270,7 +270,7 @@ double Expression::calculate(const VectorVariables& vars) const {
                 break;
             case '^': {
                 double result = std::pow(left, right);
-                if (std::isnan(result) || std::isinf(result)) {
+                if (!std::isfinite(result)) {
                     throw std::domain_error("Invalid power operation");
                 }
                 stack.push(result);
