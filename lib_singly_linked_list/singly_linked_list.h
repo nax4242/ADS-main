@@ -480,7 +480,7 @@ inline bool SinglyLinkedList<T>::is_empty() const noexcept {
 
 
 template <typename T>
-inline T& List<T>::top() const {
+inline T& SinglyLinkedList<T>::top() const {
     if (is_empty()) {
         throw std::underflow_error("Can't get top in empty list");
     }

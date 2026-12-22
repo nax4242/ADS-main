@@ -6,7 +6,7 @@
 
 template <typename T>
 class TStackOnList {
-    List<T> _data;
+    SinglyLinkedList<T> _data;
     size_t _size;
 
  public:

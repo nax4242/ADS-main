@@ -1,9 +1,11 @@
 // Copyright 2026 Danila Puzanov
+#include <string>
 #include <utility>
 #include "../lib_expression/lexem.h"
 
-Lexem::Lexem(std::string str, TypeLexem type) : 
-    _str(std::move(str)), _type(type) {}
+Lexem::Lexem(std::string str, TypeLexem type) :
+    _str(std::move(str)), _type(type) {
+}
 
 
 ConstantLexem::ConstantLexem(std::string v) :
@@ -35,6 +37,8 @@ FunctionLexem::FunctionLexem(std::string name) : Lexem(name, Function) {
         _func = &MyFunctions::tg;
     } else if (name == "ctg(") {
         _func = &MyFunctions::ctg;
+    } else if (name == "abs(") {
+        _func = &MyFunctions::abs;
     } else {
         throw std::invalid_argument("Unknown function: " + name);
     }

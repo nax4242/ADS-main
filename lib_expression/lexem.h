@@ -6,8 +6,10 @@
 #include "../lib_expression/functions.h"
 
 
-enum TypeLexem { Constant, Variable, OpenBrecket, ClosedBrecket, Function,
-                 Operator, UnOperator };
+enum TypeLexem {
+    Constant, Variable, OpenBrecket, ClosedBrecket, Function,
+    Operator, UnOperator, BOS, EOS
+};
 
 
 class Lexem {
@@ -23,7 +25,7 @@ class Lexem {
     inline TypeLexem get_type() const noexcept;
     inline std::string get_str() const noexcept;
 
-protected:
+ protected:
     explicit Lexem(std::string str, TypeLexem type);
 };
 
@@ -39,7 +41,7 @@ inline std::string Lexem::get_str() const noexcept {
 class ConstantLexem : public Lexem {
     double _value;
 
-public:
+ public:
     ConstantLexem(const ConstantLexem&) = delete;
     ConstantLexem& operator=(const ConstantLexem&) = delete;
 
@@ -56,7 +58,7 @@ inline double ConstantLexem::get_value() const noexcept {
 class VariableLexem : public Lexem {
     std::string _name;
 
-public:
+ public:
     VariableLexem(const VariableLexem&) = delete;
     VariableLexem& operator=(const VariableLexem&) = delete;
 
@@ -71,7 +73,7 @@ inline std::string VariableLexem::get_name() const noexcept {
 
 
 class OpenBrecketLexem : public Lexem {
-public:
+ public:
     OpenBrecketLexem(const OpenBrecketLexem&) = delete;
     OpenBrecketLexem& operator=(const OpenBrecketLexem&) = delete;
 
@@ -80,7 +82,7 @@ public:
 
 
 class ClosedBrecketLexem : public Lexem {
-public:
+ public:
     ClosedBrecketLexem(const ClosedBrecketLexem&) = delete;
     ClosedBrecketLexem& operator=(const ClosedBrecketLexem&) = delete;
 
@@ -90,18 +92,19 @@ public:
 
 class FunctionLexem : public Lexem {
     double (*_func)(double);
-    const size_t _priority = 3;
 
-public:
+ public:
+    using MathFunc = double (*)(double);
+
     FunctionLexem(const FunctionLexem&) = delete;
     FunctionLexem& operator=(const FunctionLexem&) = delete;
 
     explicit FunctionLexem(std::string name);
 
-    inline double (*get_func() const noexcept)(double);
+    inline MathFunc get_func() const noexcept;
 };
 
-inline double (*FunctionLexem::get_func() const noexcept)(double) {
+inline FunctionLexem::MathFunc FunctionLexem::get_func() const noexcept {
     return _func;
 }
 
@@ -109,8 +112,8 @@ inline double (*FunctionLexem::get_func() const noexcept)(double) {
 class OperatorLexem : public Lexem {
     char _op;
     int _priority;
-    
-public:
+
+ public:
     OperatorLexem(const OperatorLexem&) = delete;
     OperatorLexem& operator=(const OperatorLexem&) = delete;
 
@@ -132,7 +135,7 @@ inline int OperatorLexem::get_priority() const noexcept {
 class UnOperatorLexem : public Lexem {
     const int _priority = 3;
 
-public:
+ public:
     UnOperatorLexem(const UnOperatorLexem&) = delete;
     UnOperatorLexem& operator=(const UnOperatorLexem&) = delete;
 
