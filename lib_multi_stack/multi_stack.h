@@ -255,7 +255,6 @@ void MultiStack<T>::repack(size_t call_stack_index) {
     size_t assigned = 0;
     for (size_t i = 0; i < _N; i++) {
         distributed[i] = _full_size * weights[i] / full_weight;
-        remained[i] = _full_size * weights[i] % full_weight;
         assigned += distributed[i];
     }
 
